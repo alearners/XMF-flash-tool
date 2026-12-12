@@ -1,0 +1,291 @@
+<div align="center">
+
+# XMF Flash Tool
+
+[English](README.en.md) · 简体中文
+
+**Windows 桌面刷机工具箱 · 251 个工具 · 6 大芯片平台**
+
+高通 9008 / 联发科 / 紫光展锐 / 瑞芯微 / 全志 / 晶晨  
+Fastboot · Recovery · EDL · Root · 镜像处理 · 固件资源
+
+[![Release](https://img.shields.io/badge/release-v0.5.2-e8a33d?style=flat-square)](https://github.com/xmz7891/XMF-flash-tool/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-4a443b?style=flat-square)]()
+[![Qt](https://img.shields.io/badge/Qt-6.8.3-41cd52?style=flat-square)](https://www.qt.io/)
+[![C++](https://img.shields.io/badge/C%2B%2B-20-00599c?style=flat-square)]()
+[![License](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](LICENSE)
+
+[下载](https://github.com/xmz7891/XMF-flash-tool/releases/latest) ·
+[问题反馈](https://github.com/xmz7891/XMF-flash-tool/issues) ·
+[更新记录](docs/CHANGELOG.md) ·
+[从源码构建](#从源码构建)
+
+</div>
+
+![XMF Flash Tool](docs/screenshots/page0-0.5.png)
+
+---
+
+## 0.5.2 更新
+
+- 修复 **全志 A133 FEL 握手**：`AWUSBFEX` 被误判为 `AWUS` ACK 导致 32B 版本包被丢弃
+- FEL_VERSION 严格按 sunxi-tools 顺序执行，并完整消费 trailing ACK / status
+- 新增 FEL 45B 混合包与降级包回归测试
+- Android 工具独立入口，工具库与安卓工具改为卡片式
+- 9008 引导选择器支持厂商 → 系列 → 机型，自动填入 Loader / 存储类型 / 授权方案
+- 新增欧加刷写、ROM 资源中心、EDL 维护、GKI/AVB、多线程下载、OCDT、TWRP 工作台
+
+完整记录见 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
+
+## 平台支持
+
+| 平台 | 模式 | 主要能力 |
+| --- | --- | --- |
+| Qualcomm | 9008 / EDL | Sahara、Firehose、自动存储检测、GPT、备份/恢复、qedl 引导 |
+| MediaTek | BROM / DA | BROM 握手、DA1/DA2、scatter、读写/备份 |
+| Unisoc | U2S / FDL | FDL1/FDL2、PAC、分区读写 |
+| Rockchip | MaskROM / Loader | RockUSB、RKFW/RKAF、分区读写 |
+| Allwinner | FEL | FEL 握手、内存读写、执行、A133 修复 |
+| Amlogic | USB Burning | WorldCup / ADNL、`.img` 解析/解包/重打包、update.exe |
+| 通用 | Fastboot / Recovery / ADB | 分区刷写、sideload、应用管理、文件传输、Root |
+
+## 主要功能
+
+### 9008 深度刷机
+
+- 自动检测 eMMC / UFS / SPI / NVMe 与 512 / 4096 字节 GPT
+- 冷启动自动用 qedl 上传 Sahara loader
+- GPT 分区表、LUN、备份 / 恢复 / 读取 / 写入 / 擦除 / 校验
+- 引导库：厂商 → 系列 → 机型，自动填入 Loader、存储类型、授权方案
+- 也支持本地 `.mbn / .elf / .bin / .devprg`
+
+### 安卓工具
+
+- Root / Magisk / KernelSU / APatch
+- ADB：Shell、文件、无线调试、应用冻结/卸载、APK 提取、bugreport
+- Fastboot：分区、解锁、槽位、OEM 命令
+- scrcpy 参数投屏：分辨率、帧率、码率、标题、虚拟按键
+- TWRP：分区读取 / 备份 / 恢复 / 擦除
+- 相册 / 视频 / 通讯录备份
+
+### 欧加工作台
+
+- OPPO / 一加 / realme 包检查
+- 全量包 / 售后包 / Slot A 精简模式
+- Fastboot 刷写计划与二次确认
+- OTA / 降级检查
+- OPLUS OCDT 分析 / 模板生成
+
+### 镜像工具链
+
+- payload.bin：信息 / 解包 / 打包
+- boot / init_boot / vendor_boot：解包 / 重打包
+- super 动态分区：拆分 / 合并 / 扩缩容
+- sparse、vbmeta、GPT、ELF、cpio、RAMDISK
+- GKI 解包 / 重打包
+- AVB 签名（调用 avbtool）
+- 固件识别 / 解包 / 校验 / 分卷合并
+
+### 界面与体验
+
+- 工具库、安卓工具改为卡片式布局
+- 9008 引导选择器：厂商 → 系列 → 机型
+- 专业工作台：欧加 / ROM / EDL / GKI / AVB / OCDT / TWRP
+- 安装包与软件界面自动跟随系统语言，支持中文 / English
+- 暗色圆角菜单、统一文件选择器、页面转场
+
+### 资源与维护
+
+- 小米 / Redmi 固件检索、下载、OTA 检查
+- 通用 ROM URL 多线程分块下载
+- OPPO / realme / 一加 / 魅族 / 联想官方入口
+- 批量任务、多设备并行、命令控制台
+- 环境自检、工具链 SHA256 校验
+- 多语言：默认跟随系统，支持中文 / English，也可在设置中手动切换
+
+## 界面
+
+| 工具库 | 安卓工具 |
+| --- | --- |
+| ![tools](docs/screenshots/page2-0.5.png) | ![android](docs/screenshots/page3-0.5.png) |
+
+| 9008 引导选择 | 专业工作台 |
+| --- | --- |
+| ![loader](docs/screenshots/edl-loader-0.5.png) | ![pro](docs/screenshots/pro-0.5.png) |
+
+## 下载
+
+从 [Releases](https://github.com/xmz7891/XMF-flash-tool/releases/latest) 下载：
+
+| 文件 | 说明 |
+| --- | --- |
+| `XMF-Flash-Tool-Setup-0.5.2.exe` | 安装包，按当前用户安装 |
+| `XMF-Flash-Tool-v0.5.2-full.zip` | 完整便携版，含驱动、adb/fastboot、平台工具、引导包 |
+| `XMF-Flash-Tool-v0.5.2-lite.zip` | 精简版，仅程序与运行库 |
+
+> 需要 9008 免授权引导库、官方工具和驱动时，请使用 **full** 包。  
+> 安装包与软件界面默认跟随 Windows 显示语言（中文 / English）；软件内也可在设置中手动切换。  
+> 首次启动需要阅读并同意免责声明。
+
+## 快速开始
+
+### 进入对应模式
+
+| 模式 | 进入方式 |
+| --- | --- |
+| Fastboot | 关机后按住 `音量-` + `电源`（多数机型） |
+| Recovery | 关机后按住 `音量+` + `电源`，或 `adb reboot recovery` |
+| 9008 EDL | `adb reboot edl`、`fastboot oem edl`，或短接 / 按键进入 |
+| FEL | 全志设备进入 FEL 模式后连接 USB |
+
+### 9008 刷写
+
+1. 打开「Qualcomm 9008」工作台
+2. 点击「引导库」，选择厂商 → 系列 → 机型
+3. 确认 Loader / 存储类型 / 授权方案
+4. 点击「读取 GPT」
+5. 勾选分区、选择镜像，执行写入或备份
+
+本地 Loader 也可在引导选择器顶部直接选择。
+
+## 从源码构建
+
+### 依赖
+
+- Windows 10 / 11 x64
+- Qt 6.8.x（MinGW 13.1 64-bit）
+- CMake ≥ 3.22、Ninja
+- Inno Setup 6（仅安装包）
+
+### 构建
+
+```powershell
+git clone https://github.com/xmz7891/XMF-flash-tool.git
+cd XMF-flash-tool
+
+# 按本机路径配置
+$env:Qt6_DIR = "C:\Qt\6.8.3\mingw_64"
+$env:PATH = "C:\Qt\6.8.3\mingw_64\bin;C:\Qt\Tools\mingw1310_64\bin;$env:PATH"
+
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -BuildType Release
+```
+
+产物：
+
+```text
+build/Release/bin/XMF.exe
+```
+
+### 测试
+
+```powershell
+# 配置 CMake 时加 -DGF_BUILD_TESTS=ON
+.\build\Release\bin\xmf_tests.exe
+```
+
+### 打包
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\package.ps1 -BuildDir build\Release
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_installer.ps1
+```
+
+> 仓库不包含厂商驱动、官方工具和引导包；完整运行数据位于 Release 的 full 包。  
+> `data/` 内的第三方文件遵循各自许可，详见 [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)。
+
+## 命令行
+
+```text
+XMF.exe [options]
+
+--run-tool <id>              无界面运行一个工具
+--option key=value           工具参数（可重复）
+--batch-tool <id>            批量运行工具
+--batch-field <key>          接收文件路径的参数名
+--batch-files "a;b"          分号分隔的文件列表
+--batch-parallel <n>         批量并发数
+--adb-cmd <command>          执行 adb shell 命令
+--fastboot-cmd <args>        执行 fastboot 命令
+--dump-tools                 输出全部工具 JSON
+--diagnostics                导出诊断报告
+--screenshot <png>           截图后退出
+--screenshot-delay <ms>      截图延迟
+--page <index>               打开指定页面
+--flash-mode <id>            直接打开工作台
+--theme dark|light           强制主题
+--accept-disclaimer          同意免责声明并退出
+--preview-disclaimer         强制显示免责声明
+```
+
+## 工具分类
+
+当前共 **251 个工具**：
+
+| 分类 | 数量 | 分类 | 数量 |
+| --- | ---: | --- | ---: |
+| 固件 & 镜像 | 55 | ADB / Fastboot | 39 |
+| 固件资源 | 30 | 高通 9008 | 28 |
+| 联发科底层 | 16 | 瑞芯微 RK | 16 |
+| 全志 A 系列 | 14 | Bootloader | 11 |
+| 批量 / 自动化 | 9 | 紫光展锐 | 9 |
+| 账号锁 / 清除 | 9 | Root / KSU / 面具 | 7 |
+| 机型旁路 / 工程 | 7 | 三星 Samsung | 1 |
+
+## 目录结构
+
+```text
+src/
+├── app/          # 主程序、控制器、工作台后端
+├── core/         # 工具注册、任务、日志、设置
+├── image/        # 镜像 / 固件工具链
+├── qcom/ mtk/ sprd/ rk/ aw/  # 平台协议
+├── device/       # ADB / Fastboot / 端口
+├── flows/        # 刷写流水线
+├── packets/      # 平台引导包解析
+├── extras/       # Root / Bootloader / 解锁
+└── firmware/     # 固件资源
+
+qml/
+├── components/   # 通用组件、菜单、文件选择器
+└── pages/        # 刷机台、工具库、安卓工具、工作台
+
+data/             # 运行数据（完整包 / 本地部署）
+docs/             # 文档、截图、设计记录
+installer/        # Inno Setup
+scripts/          # 构建、打包、回归
+```
+
+## 验证状态
+
+已完成：
+
+- Release 构建
+- UI 回归：11 页面 × 3 尺寸，0 失败
+- FEL 单元测试：13 项全部通过
+- 9008 真机：GPT 59 分区、备份 53 分区 / 1.48 GB、恢复后 SHA256 一致
+- 多线程下载：与单线程 SHA256 一致
+
+未完成真机验证：
+
+- 欧加全量包 / 售后包实际刷写
+- TWRP 分区读写
+- 晶晨 USB Burning 实际烧写
+- 全志 A133 修复后的硬件复测
+
+## 安全边界
+
+- 低电量、分区不存在、镜像超容量时拒绝刷写
+- 擦除、恢复、OEM 解锁需要二次确认
+- 不绕过厂商签名、账号验证或防回滚
+- 不支持的分区 / 容器会明确报错，不静默跳过
+- 首次启动必须同意免责声明
+
+## 第三方与许可
+
+- 源码：[MIT](LICENSE)
+- 第三方组件：[docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)
+- 参考项目：[docs/REFERENCES.md](docs/REFERENCES.md)
+
+## 免责声明
+
+本项目仅供学习研究与个人设备维护使用。刷机、解锁、擦除分区等操作存在数据丢失、设备损坏、保修失效风险。请确认固件与设备型号完全匹配，并在操作前备份重要数据。因使用本工具造成的损失由使用者自行承担。
